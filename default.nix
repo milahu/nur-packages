@@ -1697,6 +1697,10 @@ pkgs.lib.makeScope pkgs.newScope (self: let inherit (self) callPackage; in rec {
     meta.problems = { };
   });
 
+  sane-frontends = pkgs.sane-frontends.override {
+    gtk2 = gtk2-broken;
+  };
+
 }
 
 # based on https://github.com/dtzWill/nur-packages

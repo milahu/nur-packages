@@ -1688,6 +1688,15 @@ pkgs.lib.makeScope pkgs.newScope (self: let inherit (self) callPackage; in rec {
 
   concat-fuse = callPackage ./pkgs/by-name/co/concat-fuse/package.nix { };
 
+  # quickfix: gtk2 will be removed because because its final release 2.24.33 happened in December 2020.
+  # Packages using it should be migrated to gtk3 or gtk4 before NixOS 27.05.
+  # https://github.com/NixOS/nixpkgs/issues/410814
+  # Tracking: GTK 2 removal
+  gtk2-broken = pkgs.gtk2.overrideAttrs (oldAttrs: {
+    # remove meta.problems.broken
+    meta.problems = { };
+  });
+
 }
 
 # based on https://github.com/dtzWill/nur-packages

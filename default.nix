@@ -1701,6 +1701,20 @@ pkgs.lib.makeScope pkgs.newScope (self: let inherit (self) callPackage; in rec {
     gtk2 = gtk2-broken;
   };
 
+  # dont require manual call of "nix-prefetch-url --name displaylink-630.zip https://www.synaptics.com/..."
+  # "In order to install the DisplayLink drivers, you must first comply with DisplayLink's EULA and download the binaries and sources"
+  displaylink-agree-eula = pkgs.displaylink.overrideAttrs (oldAttrs: {
+    src = pkgs.fetchurl {
+      inherit (oldAttrs.src) name;
+      url = builtins.elemAt (
+        builtins.match ".*(https://www\\.synaptics.com/sites/default/files/exe_files/.*/DisplayLink.*-EXE\\.zip).*" (
+          builtins.readFile (builtins.elemAt pkgs.displaylink.src.args 2).outPath
+        )
+      ) 0;
+      hash = oldAttrs.src.outputHash;
+    };
+  });
+
 }
 
 # based on https://github.com/dtzWill/nur-packages

@@ -36,7 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
         'self.concat_fuse_exe = "'$out'/bin/concat-fuse"' \
       --replace-fail \
         'subprocess.check_call(["fusermount3"' \
-        'subprocess.check_call(["${fuse3}/bin/fusermount3"'
+        'subprocess.check_call(["/run/wrappers/bin/fusermount3"'
   '';
 
   nativeBuildInputs = [
